@@ -1,0 +1,177 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CareerPilot AI Design System - Fresh AI Mint Theme */
+
+@layer base {
+  :root {
+    /* Primary Background & Foreground - JobRight Light Green Theme */
+    --background: 145 60% 98%;
+    /* #F1FDF6 - Very light mint */
+    --foreground: 145 60% 5%;
+    /* Dark green-black for contrast */
+
+    /* Card surfaces - White with soft shadow */
+    --card: 0 0% 100%;
+    --card-foreground: 145 60% 5%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 145 60% 5%;
+
+    /* Primary Accent - JobRight Green */
+    --primary: 154 55% 45%;
+    /* #34D399 style but darker for A11y */
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - White/Off-white for sections */
+    --secondary: 0 0% 100%;
+    --secondary-foreground: 145 60% 15%;
+
+    /* Muted surfaces */
+    --muted: 154 30% 94%;
+    --muted-foreground: 154 10% 45%;
+
+    /* Accent - Bright Mint / Selection */
+    --accent: 154 55% 95%;
+    --accent-foreground: 154 55% 25%;
+
+    /* Destructive */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders & Inputs */
+    --border: 154 20% 90%;
+    --input: 154 20% 90%;
+    --ring: 154 55% 45%;
+
+    --radius: 1.5rem;
+    /* Larger border radius as seen in screenshot */
+
+    /* Extended Palette */
+    --indigo: 154 55% 45%;
+    /* Remapped to Green for consistency */
+    --indigo-light: 154 55% 65%;
+    --indigo-dark: 154 55% 35%;
+
+    --glass-bg: 0 0% 100% / 0.9;
+    --glass-border: 154 20% 90% / 0.5;
+    --glass-shadow: 154 20% 10% / 0.05;
+
+    /* Gradients matching the reference */
+    --gradient-hero: linear-gradient(180deg, hsl(145 60% 98%) 0%, hsl(145 60% 95%) 100%);
+  }
+
+  .dark {
+    /* JobRight Dark Mode Adaptation */
+    --background: 154 40% 6%;
+    --foreground: 154 20% 98%;
+
+    --card: 154 30% 8%;
+    --card-foreground: 154 20% 98%;
+
+    --popover: 154 30% 8%;
+    --popover-foreground: 154 20% 98%;
+
+    --primary: 154 55% 50%;
+    --primary-foreground: 154 40% 6%;
+
+    --secondary: 154 30% 10%;
+    --secondary-foreground: 154 20% 98%;
+
+    --muted: 154 30% 12%;
+    --muted-foreground: 154 10% 60%;
+
+    --accent: 154 30% 15%;
+    --accent-foreground: 154 20% 98%;
+
+    --border: 154 20% 15%;
+    --input: 154 20% 15%;
+    --ring: 154 55% 50%;
+
+    --glass-bg: 154 30% 8% / 0.9;
+    --glass-border: 154 20% 20% / 0.4;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-bold tracking-tight text-foreground;
+    font-family: 'Outfit', sans-serif;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    background: hsl(var(--glass-bg));
+    backdrop-filter: blur(16px);
+    border: 1px solid hsl(var(--glass-border));
+    @apply rounded-[1.25rem] shadow-md;
+  }
+
+  .gradient-mesh {
+    background: var(--gradient-mesh);
+    background-size: 200% 200%;
+    animation: mesh-move 25s ease-in-out infinite alternate;
+  }
+
+  .shadow-glow-sm {
+    box-shadow: 0 4px 15px hsl(142 70% 45% / 0.08);
+  }
+
+  .shadow-glow-lg {
+    box-shadow: 0 10px 40px hsl(142 50% 10% / 0.05);
+  }
+
+  .bg-mint-gradient {
+    background: linear-gradient(180deg, hsl(145 60% 98%), hsl(145 40% 95%));
+  }
+}
+
+@keyframes mesh-move {
+  0% {
+    background-position: 0% 0%;
+  }
+
+  50% {
+    background-position: 100% 100%;
+  }
+
+  100% {
+    background-position: 0% 100%;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(142 20% 85%);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(142 20% 75%);
+}
